@@ -14,6 +14,8 @@ public class TaskItem
 
     public DateTime? UpdatedAt {get; private set;}
 
+    public int? UserId {get; private set;}
+
     private TaskItem()
     {
         Title = string.Empty;
@@ -26,6 +28,13 @@ public class TaskItem
         Description = description;
         IsCompleted = false;
         CreatedAt = DateTime.UtcNow;
+    }
+
+    public void AssignToUser(int userId)
+    {
+        if (userId <= 0 ) throw new ArgumentException("UserId inválido");
+
+        UserId = userId;
     }
 
     public void Update(string title, string description)

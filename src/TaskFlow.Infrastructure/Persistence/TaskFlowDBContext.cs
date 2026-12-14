@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Domain.Entities;
+using TaskFlow.Infrastructure.Identity;
 
 namespace TaskFlow.Infrastructure.Persistence;
 
-public class TaskFlowDBContext : DbContext
+public class TaskFlowDBContext : IdentityDbContext<ApplicationUser, IdentityRole<int>, int>
 {
     public TaskFlowDBContext(
         DbContextOptions<TaskFlowDBContext> options
@@ -16,9 +19,23 @@ public class TaskFlowDBContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.Entity<ApplicationUser>().ToTable("Users");
+
+        modelBuilder.Entity<IdentityRole<int>>().ToTable("Roles");
+
+        modelBuilder.Entity<IdentityUserRole<int>>().ToTable("UserRoles");
+
+        modelBuilder.Entity<IdentityUserClaim<int>>().ToTable("UserClaims");
+
+        modelBuilder.Entity<IdentityUserLogin<int>>().ToTable("UserLogins");
+
+        modelBuilder.Entity<IdentityUserToken<int>>().ToTable("UserTokens");
+
+        modelBuilder.Entity<IdentityRoleClaim<int>>().ToTable("RoleClaims");
+
         modelBuilder.Entity<TaskItem>(entity =>
         {
-            entity.ToTable("tasks");
+            entity.ToTable("Tasks");
 
             entity.HasKey(task => task.Id);
 
@@ -33,6 +50,10 @@ public class TaskFlowDBContext : DbContext
             entity.Property(task => task.CreatedAt).HasColumnName("CreatedAt").IsRequired();
 
             entity.Property(task => task.UpdatedAt).HasColumnName("UpdatedAt");
+
+            entity.Property(task => task.UserId).HasColumnName("UserId");
+
+            entity.HasOne<ApplicationUser>().WithMany().HasForeignKey(task => task.UserId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
