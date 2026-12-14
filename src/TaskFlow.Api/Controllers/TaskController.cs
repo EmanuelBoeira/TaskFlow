@@ -60,4 +60,14 @@ public class TasksController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPatch("{id:guid}/complete")]
+    public async Task<IActionResult> Complete(Guid id)
+    {
+        var task = await _taskService.SetCompletedAsync(id);
+
+        if (task is null) return NotFound();
+
+        return Ok(task);
+    }
 }

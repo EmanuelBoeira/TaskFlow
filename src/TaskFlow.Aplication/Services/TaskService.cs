@@ -1,3 +1,4 @@
+using System.Threading.Tasks.Dataflow;
 using TaskFlow.Aplication.DTOs.Tasks;
 using TaskFlow.Aplication.Interfaces;
 using TaskFlow.Domain.Entities;
@@ -64,6 +65,19 @@ public class TaskService : ITaskService
         await _taskRepository.DeleteAsync(task);
 
         return true;
+    }
+
+    public async Task<TaskResponseDTO?> SetCompletedAsync(Guid id)
+    {
+        var task = await _taskRepository.GetByIdAsync(id);
+
+        if (task is null) return null;
+
+        task.Complete();
+
+        await _taskRepository.UpdateAsync(task);
+
+        return MapToResponse(task);
     }
 
     private static TaskResponseDTO MapToResponse(TaskItem task)

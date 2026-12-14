@@ -13,4 +13,6 @@ public interface ITaskService
     Task<TaskResponseDTO?> UpdateAsync(Guid id, UpdateTaskDTO dto);
 
     Task<bool> DeleteAsync(Guid id);
+
+    Task<TaskResponseDTO?> SetCompletedAsync(Guid id);
 }
