@@ -8,11 +8,11 @@ public interface ITaskService
 
     Task<IEnumerable<TaskResponseDTO>> GetAllAsync();
 
-    Task<TaskResponseDTO?> GetByIdAsync(Guid id);
+    Task<TaskResponseDTO?> GetByIdAsync(int id);
 
-    Task<TaskResponseDTO?> UpdateAsync(Guid id, UpdateTaskDTO dto);
+    Task<TaskResponseDTO?> UpdateAsync(int id, UpdateTaskDTO dto);
 
-    Task<bool> DeleteAsync(Guid id);
+    Task<bool> DeleteAsync(int id);
 
-    Task<TaskResponseDTO?> SetCompletedAsync(Guid id);
+    Task<TaskResponseDTO?> SetCompletedAsync(int id);
 }

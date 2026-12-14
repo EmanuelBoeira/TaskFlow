@@ -2,7 +2,7 @@ namespace TaskFlow.Domain.Entities;
 
 public class TaskItem
 {
-    public Guid Id {get; private set;}
+    public int Id {get; private set;}
 
     public string Title {get; private set;}
 
@@ -22,7 +22,6 @@ public class TaskItem
 
     public TaskItem(string title, string description)
     {
-        Id = Guid.NewGuid();
         Title = title;
         Description = description;
         IsCompleted = false;

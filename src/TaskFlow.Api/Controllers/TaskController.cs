@@ -31,8 +31,8 @@ public class TasksController : ControllerBase
         return Ok(tasks);
     }
 
-    [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id)
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetById(int id)
     {
         var task = await _taskService.GetByIdAsync(id);
 
@@ -41,8 +41,8 @@ public class TasksController : ControllerBase
         return Ok(task);
     }
 
-    [HttpPut("{id:guid}")]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTaskDTO dto)
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, [FromBody] UpdateTaskDTO dto)
     {
         var task = await _taskService.UpdateAsync(id, dto);
 
@@ -51,8 +51,8 @@ public class TasksController : ControllerBase
         return Ok(task);
     }
 
-    [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> Delete(Guid id)
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _taskService.DeleteAsync(id);
 
@@ -61,8 +61,8 @@ public class TasksController : ControllerBase
         return NoContent();
     }
 
-    [HttpPatch("{id:guid}/complete")]
-    public async Task<IActionResult> Complete(Guid id)
+    [HttpPatch("{id:int}/complete")]
+    public async Task<IActionResult> Complete(int id)
     {
         var task = await _taskService.SetCompletedAsync(id);
 

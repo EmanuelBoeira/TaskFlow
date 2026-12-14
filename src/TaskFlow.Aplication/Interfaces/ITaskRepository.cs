@@ -8,7 +8,7 @@ public interface ITaskRepository
 
     Task<IEnumerable<TaskItem>> GetAllAsync();
 
-    Task<TaskItem?> GetByIdAsync(Guid id);
+    Task<TaskItem?> GetByIdAsync(int id);
 
     Task UpdateAsync(TaskItem task);
 

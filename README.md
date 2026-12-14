@@ -36,6 +36,7 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
   |  GET /api/tasks/{id}  |  Leitura de apenas uma task identificada pelo id passado  |
   |  PUT /api/tasks/{id}  |  Atualização do Título e descrição da task identificada pelo id passado  |
   |  DELETE /api/tasks/{id}  |  Remove a task informada pelo id passado  (retorno 204 = ok, retorno 404 = Not Found)|
+  |  PATCH /api/tasks/{id}/complete  |  Atualiza o status para Completed  |
 
 
 

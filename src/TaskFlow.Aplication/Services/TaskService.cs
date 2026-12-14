@@ -33,7 +33,7 @@ public class TaskService : ITaskService
         return tasks.Select(MapToResponse);
     }
 
-    public async Task<TaskResponseDTO?> GetByIdAsync(Guid id)
+    public async Task<TaskResponseDTO?> GetByIdAsync(int id)
     {
         var task = await _taskRepository.GetByIdAsync(id);
 
@@ -41,7 +41,7 @@ public class TaskService : ITaskService
     }
 
     public async Task<TaskResponseDTO?> UpdateAsync(
-        Guid id,
+        int id,
         UpdateTaskDTO dto
     )
     {
@@ -56,7 +56,7 @@ public class TaskService : ITaskService
         return MapToResponse(task);
     }
 
-    public async Task<bool> DeleteAsync(Guid id)
+    public async Task<bool> DeleteAsync(int id)
     {
         var task = await _taskRepository.GetByIdAsync(id);
 
@@ -67,7 +67,7 @@ public class TaskService : ITaskService
         return true;
     }
 
-    public async Task<TaskResponseDTO?> SetCompletedAsync(Guid id)
+    public async Task<TaskResponseDTO?> SetCompletedAsync(int id)
     {
         var task = await _taskRepository.GetByIdAsync(id);
 
