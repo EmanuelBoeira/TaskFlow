@@ -1,12 +1,12 @@
 # Autor: Emanuel Boeira Martins
 
 
-# Descrição
+# 1 Descrição
 
 Este projeto foi desenvolvido para aprendizado e fixação de desenvolviemnto de API REST usando C# em ambiente .NET.
 
 
-## Sobre o projeto
+## 1.1 Sobre o projeto
 
 A aplicação TaskFlow busca funcionar como uma API Web para 
 armazenamento persistente de tarefas (tasks), algo 
@@ -18,7 +18,7 @@ conceito de uma inferface consistente.
 Os dados são armazenados no SGDB PostgreSQL por meio das bibliotecas `EntityFramworkCore` para ORM (Object Relational 
 Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
 
-## Descrição dos diretórios do projeto
+## 1.2 Descrição dos diretórios do projeto
 
   |  diretório  |  descrição  |
   |  :---:  |  ---  |
@@ -27,7 +27,7 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
   |  TaskFlow.Domain  |  Apresenta arquivos que descrevem o domínio da aplicação, neste caso, apenas a Entitie TaskItem  |
   |  TaskFlow.Infrastructure  |  Neste diretório estão arquivos relacionados à persistencia e manipulação dos dados no Banco de Dados  |
 
-## Endpoints
+## 1.3 Endpoints
 
   |  endpoint  |  descrição  |
   |  :---:  |  ---  |
@@ -40,16 +40,19 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
 
 
 
-# Dependências
+# 2 Dependências
 
 - .NET-sdk 10 ou superior
 - ASPNET Targeting pack (instalado separadamente no linux)
 - PostgreSQL
 - EntityFrameWorkCore (instalado automaticamente com dotnet restore)
 - Npgsql (instalado automaticamente com dotnet restore)
+- AspNetCore 
+- AspNetCore Identity
+- JWT Bearer
 
 
-# Forma de execução
+# 3 Forma de execução
 
 No diretório raíz do projeto execute os seguintes comandos:
 
