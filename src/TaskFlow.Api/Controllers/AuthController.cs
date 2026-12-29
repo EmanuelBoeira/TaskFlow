@@ -1,0 +1,39 @@
+using Microsoft.AspNetCore.Mvc;
+using TaskFlow.Aplication.DTOs.Auth;
+using TaskFlow.Aplication.Interfaces;
+
+namespace TaskFlow.Api.Controllers;
+
+[ApiController]
+[Route("api/auth")]
+public class AuthController : ControllerBase
+{
+    private readonly IAuthService _authService;
+
+    public AuthController(IAuthService authService)
+    {
+        _authService = authService;
+    }
+
+    [HttpPost("register")]
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
+    {
+        var result = await _authService.RegisterAsync(request);
+
+        if(!result.Succeeded)
+        {
+            return BadRequest(new
+                {
+                    Message = "Erro no cadastro de usuário!",
+                    Errors = result.Errors
+                }
+            );
+        }
+
+        return Ok(new
+            {
+                Message = "Usuário criado!"
+            }
+        );
+    }
+}
