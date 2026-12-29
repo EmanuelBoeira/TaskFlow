@@ -14,38 +14,41 @@ public class TaskService : ITaskService
         _taskRepository = taskRepository;
     }
 
-    public async Task<TaskResponseDTO> CreateAsync(CreateTaskDTO dto)
+    public async Task<TaskResponseDTO> CreateAsync(CreateTaskDTO dto, int userId)
     {
         var task = new TaskItem(
             dto.Title,
             dto.Description
         );
 
+        task.AssignToUser(userId);
+
         await _taskRepository.AddAsync(task);
 
         return MapToResponse(task);
     }
 
-    public async Task<IEnumerable<TaskResponseDTO>> GetAllAsync()
+    public async Task<IEnumerable<TaskResponseDTO>> GetAllAsync(int userId)
     {
-        var tasks = await _taskRepository.GetAllAsync();
+        var tasks = await _taskRepository.GetAllAsync(userId);
 
         return tasks.Select(MapToResponse);
     }
 
-    public async Task<TaskResponseDTO?> GetByIdAsync(int id)
+    public async Task<TaskResponseDTO?> GetByIdAsync(int id, int userId)
     {
-        var task = await _taskRepository.GetByIdAsync(id);
+        var task = await _taskRepository.GetByIdAsync(id, userId);
 
         return task is null ? null : MapToResponse(task);
     }
 
     public async Task<TaskResponseDTO?> UpdateAsync(
         int id,
-        UpdateTaskDTO dto
+        UpdateTaskDTO dto,
+        int userId
     )
     {
-        var task = await _taskRepository.GetByIdAsync(id);
+        var task = await _taskRepository.GetByIdAsync(id, userId);
 
         if (task is null) return null;
 
@@ -56,9 +59,9 @@ public class TaskService : ITaskService
         return MapToResponse(task);
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, int userId)
     {
-        var task = await _taskRepository.GetByIdAsync(id);
+        var task = await _taskRepository.GetByIdAsync(id, userId);
 
         if (task is null) return false;
 
@@ -67,9 +70,9 @@ public class TaskService : ITaskService
         return true;
     }
 
-    public async Task<TaskResponseDTO?> SetCompletedAsync(int id)
+    public async Task<TaskResponseDTO?> SetCompletedAsync(int id, int userId)
     {
-        var task = await _taskRepository.GetByIdAsync(id);
+        var task = await _taskRepository.GetByIdAsync(id, userId);
 
         if (task is null) return null;
 

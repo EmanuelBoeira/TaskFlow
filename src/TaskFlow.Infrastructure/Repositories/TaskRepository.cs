@@ -21,14 +21,19 @@ public class TaskRepository : ITaskRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<TaskItem>> GetAllAsync()
+    public async Task<IEnumerable<TaskItem>> GetAllAsync(int userId)
     {
-        return await _context.Tasks.AsNoTracking().ToListAsync();
+        return await _context.Tasks
+            .AsNoTracking()
+            .Where(task => task.UserId == userId)
+            .ToListAsync();
     }
 
-    public async Task<TaskItem?> GetByIdAsync(int id)
+    public async Task<TaskItem?> GetByIdAsync(int id, int userId)
     {
-        return await _context.Tasks.AsNoTracking().FirstOrDefaultAsync(task => task.Id == id);
+        return await _context.Tasks
+            .AsNoTracking()
+            .FirstOrDefaultAsync(task => task.Id == id && task.UserId == userId);
     }
 
     public async Task UpdateAsync(TaskItem task)
