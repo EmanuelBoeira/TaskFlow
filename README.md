@@ -20,8 +20,8 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
 
 ## 1.2 Descrição dos diretórios do projeto
 
-  |  diretório  |  descrição  |
-  |  :---:  |  ---  |
+  |  DIRETÓRIO  |  DESCRIÇÃO  |
+  |  :---:  |  :---:  |
   |  TaskFlow.Api  |  Diretório da API, apresenta arquivos do Controller e Program.cs  |
   |  TaskFlow.Aplication  |  Apresenta arquivos de definição do funcionamento do projeto, como Services, Interfaces e DTOs  |
   |  TaskFlow.Domain  |  Apresenta arquivos que descrevem o domínio da aplicação, neste caso, apenas a Entitie TaskItem  |
@@ -29,14 +29,16 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
 
 ## 1.3 Endpoints
 
-  |  endpoint  |  descrição  |
-  |  :---:  |  ---  |
+  |  ENDPOINT |  DESCRÇÃO  |
+  |  :---:  |  :---:  |
   |  POST /api/tasks  |  Criação de uma task  |
   |  GET /api/tasks  |  Leitura de todas as tasks  |
   |  GET /api/tasks/{id}  |  Leitura de apenas uma task identificada pelo id passado  |
   |  PUT /api/tasks/{id}  |  Atualização do Título e descrição da task identificada pelo id passado  |
   |  DELETE /api/tasks/{id}  |  Remove a task informada pelo id passado  (retorno 204 = ok, retorno 404 = Not Found)|
   |  PATCH /api/tasks/{id}/complete  |  Atualiza o status para Completed  |
+  |  POST /api/auth/register |  Cadastra um novo uauário  |
+  |  POST /api/auth/login  |  Realiza login de usuário cadastrado. Retorna token JWT  |
 
 
 
@@ -48,19 +50,61 @@ Mapping) e `Npgsql` como driver para conexão com PostgreSQL.
 - EntityFrameWorkCore (instalado automaticamente com dotnet restore)
 - Npgsql (instalado automaticamente com dotnet restore)
 - AspNetCore 
-- AspNetCore Identity
-- JWT Bearer
+- AspNetCore Identity (instalado automaticamente com dotnet restore)
+- JWT Bearer (instalado automaticamente com dotnet restore)
 
 
 # 3 Forma de execução
 
+## 3.1 Criação do Banco de Dados
+
+Crie o banco de dados:
+
+`CREATE DATABASE taskflow;`
+
+Com o banco de dados criado, execute o arquivo `database/schema.sql` para criar as tabelas.
+
+IMPORTANTE: os nomes das tabelas usam aspas porque o mapeamento do Entity Framework Core foi configurado dessa maneira.
+
+## 3.2 Configuração das variáveis de ambiente
+
+Inicialize User Secrets:
+
+    dotnet user-secrets set "ConnectionStrings:Defaultconnection" "Host=localhost;Port=5432;Database=taskflow;Username=SEU_NOME_DE_USUÁRIO;Password=SUA_SENHA" --project src/TaskFlow.Api"
+
+Gere uma chave JWT como no exemplo a seguir:
+
+`openssl rand -base64 48`
+
+Configure:
+
+
+    dotnet user-secrets set "Jwt:Key" "SUA_CHAVE_GERADA" --project src/TaskFlow.Api
+
+    dotnet user-secrets set "Jwt:Issuer" "TaskFlowApi" --project src/TaskFlow.Api
+
+    dotnet user-secrets set "Jwt:Audience" "TaskFlowClient" --project src/TaskFlow.Api
+
+
+## 3.3 Execução do projeto
+
 No diretório raíz do projeto execute os seguintes comandos:
 
-`dotnet restore`
+Restaure as dependências:
 
-`dotnet build`
+    dotnet restore
 
-`dotnet run --project src/TaskFlow.Api`
+
+Compile o projeto:
+
+    dotnet build
+
+Inicie o projeto:
+
+    dotnet run --project src/TaskFlow.Api
+
+
+## 3.4 Teste da API
 
 Após executar os comandos acima, a API estará escutando 
 requisições que poderão ser feitas pelo link informado 
@@ -68,10 +112,23 @@ adicionado o endpoint desejado e o tipo de requisição
 (POST, GET, PUT ou DELETE), como no dexemplo a seguir 
 atilizando a ferramenta de terminal `curl`:
 
-    curl -k -X POST https://localhost:5001/api/tasks 
-    -H "Content-Type: application/json"   
-    -d '
-    {
-        "title": "tarefa 2", 
-        "description": "Operaçaão POST com PostgreSQL"
-    }'
+Cadastro de usuário:
+
+    curl -k -X POST https://localhost:5001/api/auth/register \
+    -H "Content-Type: application/json" \
+    -d '{"email":"EMAIL","password":"SENHA"}'
+
+Login:
+
+    curl -k -X POST https://localhost:5001/api/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"EMAIL","password":"SENHA"}'
+
+A resposta do login contém o token JWT necessário para acessar os endpoints protegidos.
+
+Cadastro de Task:
+
+    curl -k -X POST https://localhost:5001/api/tasks \
+    -H "Authorization: Bearer TOKEN_JWT" \
+    -H "Content-Type: application/json" \
+    -d '{"title":"TÍTULO DA TAREFA","description":"DESCRIÇÃO DA TAREFA"}'
